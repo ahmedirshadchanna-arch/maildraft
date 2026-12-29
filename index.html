@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The only address this page may contact is Ollama on your own computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:11434; base-uri 'none'; form-action 'none'">
+  <title>MailDraft: polite reply drafts from your bullet points</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>MailDraft</h1>
+    <p class="lead">Jot down what you want to say. Get a polite draft you can edit and copy.</p>
+    <p class="private">Works offline. Nothing is sent, uploaded or saved.</p>
+
+    <label for="points">Your points, one per line (write each as a short sentence)</label>
+    <textarea id="points" rows="5"></textarea>
+
+    <label for="received">Message you are replying to (optional, used only by a local AI model)</label>
+    <textarea id="received" rows="5"></textarea>
+
+    <label for="to">Their name (optional)</label>
+    <input id="to" type="text" autocomplete="off">
+    <label for="from">Your name (optional)</label>
+    <input id="from" type="text" autocomplete="off">
+
+    <label for="tone">Tone</label>
+    <select id="tone">
+      <option value="warm">Warm</option>
+      <option value="neutral" selected>Neutral</option>
+      <option value="formal">Formal</option>
+    </select>
+
+    <p><button id="write" type="button">Make draft</button> <button id="example" type="button" class="plain">Try an example</button></p>
+    <p id="status" role="status"></p>
+
+    <section id="result" hidden>
+      <h2>Draft: read it before you use it</h2>
+      <ul id="warnings" class="warn"></ul>
+      <label for="draft">Edit your draft</label>
+      <textarea id="draft" rows="14"></textarea>
+      <p><button id="copy" type="button">Copy draft</button></p>
+    </section>
+
+    <details>
+      <summary>Optional: smoother wording from a local AI model</summary>
+      <p>Needs <a href="https://ollama.com" rel="noreferrer">Ollama</a> and a text model on this computer. See the README.</p>
+      <p><button id="connect" type="button">Find my models</button></p>
+      <p><label for="model">Text model</label> <select id="model" disabled></select> <button id="ask" type="button" disabled>Write with model</button></p>
+      <p id="ai-status" role="status"></p>
+    </details>
+
+    <p class="note">MailDraft never sends anything. You are responsible for what you send: a draft can get your meaning wrong.</p>
+    <noscript><p>MailDraft needs JavaScript to work.</p></noscript>
+  </main>
+  <script src="draft.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
